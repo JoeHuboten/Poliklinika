@@ -13,30 +13,32 @@ A comprehensive web-based management system for small polyclinics built with Jav
 - **Medical Records**: Track diagnoses, prescriptions, and treatment notes (optional)
 
 ### Technical Features
-- ✅ SQLite database (easy to migrate to MySQL)
+- ✅ MySQL database (production)
+- ✅ REST API servlets (CRUD for patients, doctors, appointments)
 - ✅ DAO pattern for data access
 - ✅ Service layer for business logic
 - ✅ Responsive web interface
 - ✅ Client-side validation
-- ✅ RESTful architecture ready
 - ✅ Modular and maintainable code structure
 
 ## 🛠️ Technologies
 
 ### Backend
-- **Java** (Core Java)
-- **JDBC** for database connectivity
-- **SQLite** (primary database)
-- **MySQL** support (migration ready)
+- **Java 21** (JDK)
+- **Maven** (build & dependency management)
+- **Tomcat 7** (embedded via Maven plugin)
+- **MySQL Connector/J 9.1.0** (JDBC)
+- **Gson 2.10.1** (JSON serialization)
+- **javax.servlet-api 3.0.1** (REST API servlets)
 
 ### Frontend
 - **HTML5**
 - **CSS3** (Flexbox/Grid)
-- **JavaScript** (ES6+)
+- **JavaScript** (ES6+ with Fetch API)
+- **React** (Vite + TypeScript, optional)
 
 ### Database
-- **SQLite** (development)
-- **MySQL** (production ready)
+- **MySQL 8.0+** (primary, production)
 
 ## 📁 Project Structure
 
@@ -78,77 +80,50 @@ poliklinika/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Java Development Kit (JDK) 8 or higher
-- SQLite JDBC Driver (`sqlite-jdbc-3.x.x.jar`)
-- MySQL JDBC Driver (for MySQL migration)
-- A web browser (for frontend)
-- Basic text editor or IDE (IntelliJ IDEA, Eclipse, VS Code)
+- **Java JDK 21+** — [Adoptium](https://adoptium.net/) or `brew install openjdk@21`
+- **Apache Maven 3.8+** — `brew install maven` or [download](https://maven.apache.org/download.cgi)
+- **MySQL 8.0+** — `brew install mysql` or [download](https://dev.mysql.com/downloads/)
+- **Git** — for cloning the repo
+
+> Node.js is **not** required — Maven downloads it automatically.
 
 ### Installation
 
-1. **Clone or download the project**
+1. **Clone the project**
    ```bash
-   cd /Users/nikolay/Documents/poliklinika
+   git clone https://github.com/JoeHuboten/Poliklinika.git
+   cd Poliklinika
    ```
 
-2. **Download JDBC Drivers**
-   
-   Download SQLite JDBC driver:
+2. **Start MySQL and create the database**
    ```bash
-   # Create lib directory
-   mkdir -p lib
-   
-   # Download SQLite JDBC driver
-   curl -L https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.42.0.0/sqlite-jdbc-3.42.0.0.jar -o lib/sqlite-jdbc-3.42.0.0.jar
+   brew services start mysql   # macOS
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS poliklinika CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+   mysql -u root poliklinika < database/schema_mysql.sql
    ```
 
-3. **Initialize the Database**
-   
-   The database will be automatically created when you run the application. Alternatively, you can create it manually:
-   ```bash
-   sqlite3 database/polyclinic.db < database/schema_sqlite.sql
-   ```
-
-4. **Configure the Application**
+3. **Configure the application**
    
    Edit `src/main/resources/config.properties` if needed:
    ```properties
-   database.type=sqlite
-   sqlite.db.path=database/polyclinic.db
+   database.type=mysql
+   mysql.db.url=jdbc:mysql://localhost:3306/poliklinika?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+   mysql.db.username=root
+   mysql.db.password=
    ```
+   If you set a MySQL root password, update `mysql.db.password`.
 
-### Running the Application
-
-#### Option 1: Command Line Interface (CLI)
-
-1. **Compile the Java files**
+4. **Build and run**
    ```bash
-   javac -cp "lib/*" -d bin src/main/java/com/polyclinic/**/*.java
+   mvn clean tomcat7:run
    ```
+   The server starts at **http://localhost:8080/poliklinika/**
 
-2. **Run the application**
-   ```bash
-   java -cp "bin:lib/*" com.polyclinic.PolyclinicApp
-   ```
-
-3. **Login with default credentials**
-   - Username: `admin`
-   - Password: `admin123`
-
-#### Option 2: Web Interface
-
-1. **Open the frontend**
-   
-   Simply open `src/main/webapp/login.html` in your web browser:
-   ```bash
-   open src/main/webapp/login.html
-   ```
-
-2. **Login credentials**
+5. **Login credentials**
    - Admin: `admin` / `admin123`
    - Receptionist: `receptionist` / `recept123`
 
-3. **Note**: The web interface currently uses localStorage for demo purposes. For full functionality, integrate with the Java backend using servlets or REST API.
+> For a detailed setup guide (Windows/macOS/Linux), see [SETUP_GUIDE.md](SETUP_GUIDE.md).
 
 ## 📖 Usage Guide
 
@@ -184,37 +159,17 @@ poliklinika/
 
 ### Database Configuration
 
-**SQLite (Default)**
-```properties
-database.type=sqlite
-sqlite.db.path=database/polyclinic.db
-```
+Edit `src/main/resources/config.properties`:
 
-**MySQL Migration**
 ```properties
 database.type=mysql
-mysql.db.url=jdbc:mysql://localhost:3306/polyclinic
-mysql.db.username=your_username
-mysql.db.password=your_password
+mysql.db.url=jdbc:mysql://localhost:3306/poliklinika?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+mysql.db.username=root
+mysql.db.password=
+mysql.db.driver=com.mysql.cj.jdbc.Driver
 ```
 
-### Migration to MySQL
-
-1. Create MySQL database:
-   ```sql
-   CREATE DATABASE polyclinic;
-   ```
-
-2. Run the MySQL schema:
-   ```bash
-   mysql -u root -p polyclinic < database/schema_mysql.sql
-   ```
-
-3. Update `config.properties` to use MySQL
-
-4. Add MySQL JDBC driver to classpath
-
-5. Restart the application
+All dependencies (MySQL Connector, Gson, etc.) are managed by Maven — no manual JAR downloads needed.
 
 ## 🧪 Testing
 
@@ -268,7 +223,8 @@ The database schema includes sample data:
 
 ## 🚧 Future Enhancements
 
-- [ ] REST API implementation
+- [x] REST API implementation
+- [x] MySQL database integration
 - [ ] Email notifications for appointments
 - [ ] SMS reminders
 - [ ] Report generation (PDF export)
@@ -311,5 +267,5 @@ For issues or questions, please refer to the documentation or create an issue in
 ---
 
 **Version**: 1.0.0  
-**Last Updated**: November 2025  
+**Last Updated**: February 2026  
 **Author**: Polyclinic Management System Team
