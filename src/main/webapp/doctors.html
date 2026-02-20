@@ -3,119 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctors - Polyclinic Management System</title>
+    <title>Doctors — Poliklinika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h2>🏥 Polyclinic</h2>
+<body class="page-body">
+
+    <nav class="dash-nav">
+        <div class="dash-nav-inner">
+            <div class="dash-mark">Polikl<i>inika</i></div>
+            <div class="dash-links">
+                <a href="dashboard.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    Overview
+                </a>
+                <a href="patients.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    Patients
+                </a>
+                <a href="doctors.html" class="dash-link active">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Doctors
+                </a>
+                <a href="appointments.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Appointments
+                </a>
+                <a href="records.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Records
+                </a>
+                <a href="billing.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Billing
+                </a>
+                <a href="admin-verify.html" class="dash-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Verify
+                </a>
             </div>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <span>📊</span> Dashboard
-                </a>
-                <a href="patients.html" class="nav-item">
-                    <span>👥</span> Patients
-                </a>
-                <a href="doctors.html" class="nav-item active">
-                    <span>👨‍⚕️</span> Doctors
-                </a>
-                <a href="appointments.html" class="nav-item">
-                    <span>📅</span> Appointments
-                </a>
-                <a href="records.html" class="nav-item">
-                    <span>📋</span> Medical Records
-                </a>
-            </nav>
-            <div class="sidebar-footer">
-                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            <div class="dash-user">
+                <span id="userDisplay">Admin</span>
+                <button class="theme-toggle" title="Toggle theme"></button>
+                <button id="logoutBtn" class="dash-logout">Sign out</button>
             </div>
-        </aside>
+        </div>
+    </nav>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <header class="topbar">
-                <h1>Doctor Management</h1>
-                <div class="user-info">
-                    <span id="userDisplay">Welcome, User</span>
+    <main class="page-main">
+        <div class="page-header">
+            <h1>Doctors</h1>
+        </div>
+
+        <div class="toolbar">
+            <select id="specializationFilter" class="search-box" style="max-width:200px">
+                <option value="">All specializations</option>
+                <option value="General Physician">General Physician</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Neurologist">Neurologist</option>
+            </select>
+            <select id="statusFilter" class="search-box" style="max-width:160px">
+                <option value="">All status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+            <button id="filterBtn" class="filter-btn">Filter</button>
+            <button id="clearFilterBtn" class="filter-btn">Clear</button>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>License</th>
+                    <th>Working Days</th>
+                    <th>Fee</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="doctorsTableBody">
+                <tr><td colspan="11" class="loading">Loading doctors…</td></tr>
+            </tbody>
+        </table>
+
+        <!-- Stats panels -->
+        <div class="bento-panels" style="margin-top:1.5rem">
+            <div class="b-panel">
+                <div class="b-panel-head"><h2>By Specialization</h2></div>
+                <div id="specializationStats" class="stat-list">
+                    <p class="loading">Loading…</p>
                 </div>
-            </header>
-
-            <div class="content">
-                <!-- Filter Section -->
-                <div class="filter-section">
-                    <select id="specializationFilter" class="filter-select">
-                        <option value="">All Specializations</option>
-                        <option value="General Physician">General Physician</option>
-                        <option value="Cardiologist">Cardiologist</option>
-                        <option value="Pediatrician">Pediatrician</option>
-                        <option value="Dermatologist">Dermatologist</option>
-                        <option value="Orthopedic">Orthopedic</option>
-                        <option value="Neurologist">Neurologist</option>
-                    </select>
-                    <select id="statusFilter" class="filter-select">
-                        <option value="">All Status</option>
-                        <option value="active">Active Only</option>
-                        <option value="inactive">Inactive Only</option>
-                    </select>
-                    <button id="filterBtn" class="btn btn-secondary">Filter</button>
-                    <button id="clearFilterBtn" class="btn btn-secondary">Clear</button>
+            </div>
+            <div class="b-panel">
+                <div class="b-panel-head"><h2>Availability</h2></div>
+                <div id="availabilityStats" class="stat-list">
+                    <p class="loading">Loading…</p>
                 </div>
+            </div>
+        </div>
+    </main>
 
-                <!-- Doctors Table -->
-                <div class="table-container">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Specialization</th>
-                                <th>Phone</th>
-                                <th>Email</th>
-                                <th>License</th>
-                                <th>Working Days</th>
-                                <th>Fee</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="doctorsTableBody">
-                            <tr>
-                                <td colspan="9" class="loading">Loading doctors...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Doctor Statistics -->
-                <div class="section-grid" style="margin-top: 30px;">
-                    <div class="section-card">
-                        <h2>Doctors by Specialization</h2>
-                        <div id="specializationStats" class="data-list">
-                            <p class="loading">Loading...</p>
-                        </div>
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Rate Doctor</h2>
+                <button class="close" onclick="closeRatingModal()">&times;</button>
+            </div>
+            <div style="text-align:center;margin-bottom:1.5rem">
+                <p id="doctorNameDisplay" style="font-size:1.1rem;font-weight:600;margin-bottom:0.5rem"></p>
+                <p style="color:var(--tx3);font-size:0.85rem">Share your experience</p>
+            </div>
+            <form id="ratingForm" onsubmit="submitRating(event)">
+                <div class="form-group">
+                    <label class="form-label" style="text-align:center;display:block">Your Rating</label>
+                    <div class="star-rating-input">
+                        <input type="radio" name="rating" value="5" id="star5" required>
+                        <label for="star5" title="5 stars">★</label>
+                        <input type="radio" name="rating" value="4" id="star4">
+                        <label for="star4" title="4 stars">★</label>
+                        <input type="radio" name="rating" value="3" id="star3">
+                        <label for="star3" title="3 stars">★</label>
+                        <input type="radio" name="rating" value="2" id="star2">
+                        <label for="star2" title="2 stars">★</label>
+                        <input type="radio" name="rating" value="1" id="star1">
+                        <label for="star1" title="1 star">★</label>
                     </div>
-
-                    <div class="section-card">
-                        <h2>Doctor Availability</h2>
-                        <div id="availabilityStats" class="data-list">
-                            <p class="loading">Loading...</p>
-                        </div>
-                    </div>
                 </div>
-            </div>
-        </main>
+                <div class="form-group">
+                    <label class="form-label" for="reviewComment">Comment (optional)</label>
+                    <textarea class="form-input" id="reviewComment" rows="3" placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeRatingModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Rating</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="js/common.js"></script>
     <script>
-        // Doctors page functionality
+        let currentDoctorId = null;
+
         document.addEventListener('DOMContentLoaded', function() {
             const user = checkAuth();
             if (!user) return;
-
             loadDoctors();
             loadStatistics();
             setupEventListeners();
@@ -128,28 +172,59 @@
                 document.getElementById('statusFilter').value = '';
                 loadDoctors();
             });
+            
+            // Close modal on overlay click
+            document.getElementById('ratingModal').addEventListener('click', function(e) {
+                if (e.target === this) closeRatingModal();
+            });
+        }
+
+        function renderStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let html = '';
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    html += '<span class="star filled">★</span>';
+                } else if (i === fullStars && hasHalfStar) {
+                    html += '<span class="star half">★</span>';
+                } else {
+                    html += '<span class="star">★</span>';
+                }
+            }
+            return html;
         }
 
         function loadDoctors(filters = {}) {
             let doctors = getLocalData('doctors');
+            const user = JSON.parse(sessionStorage.getItem('user'));
             
-            // Apply filters
-            if (filters.specialization) {
-                doctors = doctors.filter(d => d.specialization === filters.specialization);
-            }
-            if (filters.status === 'active') {
-                doctors = doctors.filter(d => d.isActive === true);
-            } else if (filters.status === 'inactive') {
-                doctors = doctors.filter(d => d.isActive === false);
+            // PATIENT role: only show doctors they've had appointments with
+            if (user && user.role === 'PATIENT') {
+                const appointments = getLocalData('appointments');
+                const myDoctorIds = [...new Set(appointments
+                    .filter(apt => String(apt.patientId) === String(user.userId) || 
+                        (apt.patientName && apt.patientName.toLowerCase().includes(user.username.toLowerCase().split(' ')[0])))
+                    .map(apt => apt.doctorId))];
+                
+                if (myDoctorIds.length === 0) {
+                    const tbody = document.getElementById('doctorsTableBody');
+                    tbody.innerHTML = '<tr><td colspan="9" class="loading">You haven\'t had any appointments yet. Book your first appointment to see your doctors here.</td></tr>';
+                    return;
+                }
+                doctors = doctors.filter(d => myDoctorIds.includes(d.doctorId));
             }
             
+            if (filters.specialization) doctors = doctors.filter(d => d.specialization === filters.specialization);
+            if (filters.status === 'active') doctors = doctors.filter(d => d.isActive === true);
+            else if (filters.status === 'inactive') doctors = doctors.filter(d => d.isActive === false);
+
             const tbody = document.getElementById('doctorsTableBody');
-            
             if (doctors.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="9" class="loading">No doctors found</td></tr>';
                 return;
             }
-            
             tbody.innerHTML = doctors.map(doctor => `
                 <tr>
                     <td>${doctor.doctorId}</td>
@@ -159,62 +234,104 @@
                     <td>${doctor.email}</td>
                     <td>${doctor.licenseNumber}</td>
                     <td>${doctor.workingDays}</td>
-                    <td>$${doctor.consultationFee.toFixed(2)}</td>
+                    <td class="mono">$${doctor.consultationFee.toFixed(2)}</td>
                     <td>
-                        <span class="status-badge ${doctor.isActive ? 'status-completed' : 'status-cancelled'}">
-                            ${doctor.isActive ? 'Active' : 'Inactive'}
-                        </span>
+                        <div class="rating-display">
+                            <div class="rating-stars">${renderStars(doctor.rating || 0)}</div>
+                            <span class="rating-text">${(doctor.rating || 0).toFixed(1)} <span class="rating-count">(${doctor.totalRatings || 0})</span></span>
+                        </div>
+                    </td>
+                    <td><span class="badge ${doctor.isActive ? 'badge-active' : 'badge-inactive'}">${doctor.isActive ? 'Active' : 'Inactive'}</span></td>
+                    <td>
+                        <button onclick="openRatingModal(${doctor.doctorId})" class="btn-icon" title="Rate Doctor">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </button>
                     </td>
                 </tr>
             `).join('');
         }
 
         function filterDoctors() {
-            const filters = {
+            loadDoctors({
                 specialization: document.getElementById('specializationFilter').value,
                 status: document.getElementById('statusFilter').value
-            };
-            loadDoctors(filters);
+            });
         }
 
         function loadStatistics() {
             const doctors = getLocalData('doctors');
+
+            // By specialization
+            const specCounts = {};
+            doctors.forEach(d => { specCounts[d.specialization] = (specCounts[d.specialization] || 0) + 1; });
+            document.getElementById('specializationStats').innerHTML = Object.entries(specCounts)
+                .map(([spec, count]) => `<div class="stat-row"><span>${spec}</span><span class="stat-val">${count}</span></div>`).join('');
+
+            // Availability
+            const active = doctors.filter(d => d.isActive).length;
+            const inactive = doctors.length - active;
+            const avgFee = doctors.reduce((s, d) => s + d.consultationFee, 0) / (doctors.length || 1);
+            document.getElementById('availabilityStats').innerHTML = `
+                <div class="stat-row"><span>Active</span><span class="stat-val">${active}</span></div>
+                <div class="stat-row"><span>Inactive</span><span class="stat-val">${inactive}</span></div>
+                <div class="stat-row"><span>Avg. Fee</span><span class="stat-val">$${avgFee.toFixed(2)}</span></div>
+            `;
+        }
+
+        function openRatingModal(doctorId) {
+            currentDoctorId = doctorId;
+            const doctors = getLocalData('doctors');
+            const doctor = doctors.find(d => d.doctorId === doctorId);
             
-            // Specialization statistics
-            const specializationCounts = {};
-            doctors.forEach(d => {
-                specializationCounts[d.specialization] = (specializationCounts[d.specialization] || 0) + 1;
+            if (!doctor) return;
+            
+            document.getElementById('doctorNameDisplay').textContent = `Dr. ${doctor.firstName} ${doctor.lastName}`;
+            document.getElementById('ratingForm').reset();
+            document.getElementById('ratingModal').classList.add('active');
+        }
+
+        function closeRatingModal() {
+            document.getElementById('ratingModal').classList.remove('active');
+            currentDoctorId = null;
+        }
+
+        function submitRating(event) {
+            event.preventDefault();
+            
+            if (!currentDoctorId) return;
+            
+            const rating = parseInt(document.querySelector('input[name="rating"]:checked').value);
+            const comment = document.getElementById('reviewComment').value;
+            
+            const doctors = getLocalData('doctors');
+            const doctorIndex = doctors.findIndex(d => d.doctorId === currentDoctorId);
+            
+            if (doctorIndex === -1) return;
+            
+            const doctor = doctors[doctorIndex];
+            
+            // Add review
+            if (!doctor.reviews) doctor.reviews = [];
+            doctor.reviews.push({
+                rating: rating,
+                comment: comment,
+                date: new Date().toISOString(),
+                patientName: 'Anonymous' // In real app, use logged-in user
             });
             
-            const specializationContainer = document.getElementById('specializationStats');
-            specializationContainer.innerHTML = Object.entries(specializationCounts)
-                .map(([spec, count]) => `
-                    <div class="data-list-item">
-                        <div><strong>${spec}</strong></div>
-                        <div>${count} doctor${count !== 1 ? 's' : ''}</div>
-                    </div>
-                `).join('');
+            // Recalculate average rating
+            const totalRatings = doctor.reviews.length;
+            const sumRatings = doctor.reviews.reduce((sum, r) => sum + r.rating, 0);
+            doctor.rating = sumRatings / totalRatings;
+            doctor.totalRatings = totalRatings;
             
-            // Availability statistics
-            const activeDoctors = doctors.filter(d => d.isActive).length;
-            const inactiveDoctors = doctors.filter(d => !d.isActive).length;
-            const avgFee = doctors.reduce((sum, d) => sum + d.consultationFee, 0) / doctors.length;
+            doctors[doctorIndex] = doctor;
+            setLocalData('doctors', doctors);
             
-            const availabilityContainer = document.getElementById('availabilityStats');
-            availabilityContainer.innerHTML = `
-                <div class="data-list-item">
-                    <div><strong>Active Doctors</strong></div>
-                    <div>${activeDoctors}</div>
-                </div>
-                <div class="data-list-item">
-                    <div><strong>Inactive Doctors</strong></div>
-                    <div>${inactiveDoctors}</div>
-                </div>
-                <div class="data-list-item">
-                    <div><strong>Average Fee</strong></div>
-                    <div>$${avgFee.toFixed(2)}</div>
-                </div>
-            `;
+            showNotification(`Thank you for rating Dr. ${doctor.firstName} ${doctor.lastName}!`, 'success');
+            closeRatingModal();
+            loadDoctors();
+            loadStatistics();
         }
     </script>
 </body>

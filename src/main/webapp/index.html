@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poliklinika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Landing-specific styles using shared variables */
+        .topnav{
+            position:fixed;top:0;left:0;right:0;z-index:100;
+            background:var(--nav-bg);backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--br);
+        }
+        .topnav-inner{
+            max-width:1200px;margin:0 auto;padding:0.9rem 2rem;
+            display:flex;justify-content:space-between;align-items:center;gap:0.75rem;
+        }
+        .mark{font-weight:700;font-size:1.15rem;letter-spacing:-0.03em}
+        .mark i{font-style:normal;color:var(--pr)}
+        .topnav .nav-right{display:flex;align-items:center;gap:0.5rem}
+        .topnav a.cta{
+            font-size:0.8125rem;font-weight:600;padding:0.5rem 1.25rem;
+            border-radius:6px;background:var(--pr);color:#fff;transition:opacity .2s;
+        }
+        .topnav a.cta:hover{opacity:.85}
+
+        /* Hero */
+        .hero{
+            max-width:1200px;margin:0 auto;padding:8rem 2rem 4rem;
+            display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+        }
+        .hero-left h1{
+            font-size:clamp(2.5rem,5vw,3.75rem);font-weight:700;
+            letter-spacing:-0.04em;line-height:1.08;
+        }
+        .hero-left h1 em{font-style:normal;color:var(--pr)}
+        .hero-left .sub{margin-top:1.25rem;font-size:1.05rem;line-height:1.7;color:var(--tx2);max-width:420px}
+        .hero-left .actions{margin-top:2rem;display:flex;gap:0.75rem}
+        .btn-l{
+            font-family:inherit;font-size:0.9rem;font-weight:600;
+            padding:0.75rem 1.75rem;border-radius:8px;border:none;cursor:pointer;transition:all .2s;
+        }
+        .btn-l.fill{background:var(--pr);color:#fff}
+        .btn-l.fill:hover{opacity:.85}
+        .btn-l.outline{background:transparent;color:var(--tx2);border:1px solid var(--br)}
+        .btn-l.outline:hover{border-color:var(--tx3);color:var(--tx)}
+
+        /* Dashboard preview */
+        .hero-right{position:relative}
+        .dash-preview{
+            background:var(--s1);border:1px solid var(--br);border-radius:12px;
+            padding:1.5rem;display:flex;flex-direction:column;gap:1rem;
+            box-shadow:var(--shadow-lg);
+        }
+        .dp-row{display:flex;gap:0.75rem}
+        .dp-stat{flex:1;background:var(--s2);border-radius:8px;padding:1rem;border-left:3px solid var(--pr)}
+        .dp-stat:nth-child(2){border-left-color:var(--cy)}
+        .dp-stat:nth-child(3){border-left-color:var(--gn)}
+        .dp-stat .num{font-size:1.5rem;font-weight:700;font-family:'JetBrains Mono',monospace}
+        .dp-stat:nth-child(1) .num{color:var(--pr)}
+        .dp-stat:nth-child(2) .num{color:var(--cy)}
+        .dp-stat:nth-child(3) .num{color:var(--gn)}
+        .dp-stat .lbl{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--tx3);margin-top:0.25rem}
+        .dp-bar-row{display:flex;gap:0.5rem;align-items:flex-end;height:60px}
+        .dp-bar{flex:1;border-radius:4px 4px 0 0;background:var(--pr);opacity:.5;min-height:12px}
+        .dp-bar:nth-child(1){height:45%}.dp-bar:nth-child(2){height:70%;opacity:.7}
+        .dp-bar:nth-child(3){height:55%}.dp-bar:nth-child(4){height:90%;background:var(--cy);opacity:.7}
+        .dp-bar:nth-child(5){height:65%}.dp-bar:nth-child(6){height:40%}
+        .dp-bar:nth-child(7){height:80%;background:var(--gn);opacity:.7}
+        .dp-line{
+            display:flex;align-items:center;gap:0.5rem;
+            padding:0.6rem 0.75rem;background:var(--s2);border-radius:6px;
+            font-size:0.8rem;color:var(--tx2);
+        }
+        .dp-dot{width:6px;height:6px;border-radius:50%;background:var(--gn);flex-shrink:0}
+        .dp-line:nth-child(2) .dp-dot{background:var(--am)}
+        .dp-line:nth-child(3) .dp-dot{background:var(--pk)}
+        .dp-tag{margin-left:auto;font-size:0.7rem;padding:0.15rem 0.45rem;border-radius:3px;font-weight:600}
+        .dp-tag.ok{background:var(--gn-soft);color:var(--gn)}
+        .dp-tag.pn{background:var(--am-soft);color:var(--am)}
+        .dp-tag.cn{background:var(--pk-soft);color:var(--pk)}
+
+        /* Feature strip */
+        .strip{padding:3rem 0;border-top:1px solid var(--br)}
+        .strip-inner{max-width:1200px;margin:0 auto;padding:0 2rem}
+        .strip-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem}
+        .strip-head h2{font-size:1.5rem;font-weight:700;letter-spacing:-0.02em}
+        .strip-head p{font-size:0.875rem;color:var(--tx3)}
+        .strip-scroll{
+            display:flex;gap:1rem;overflow-x:auto;padding-bottom:1rem;
+            scrollbar-width:thin;scrollbar-color:var(--s3) transparent;
+        }
+        .strip-scroll::-webkit-scrollbar{height:4px}
+        .strip-scroll::-webkit-scrollbar-track{background:transparent}
+        .strip-scroll::-webkit-scrollbar-thumb{background:var(--s3);border-radius:2px}
+        .fcard{
+            min-width:260px;background:var(--s1);border:1px solid var(--br);
+            border-radius:10px;padding:1.5rem;flex-shrink:0;
+            transition:border-color .2s,transform .2s;box-shadow:var(--shadow);
+        }
+        .fcard:hover{border-color:var(--tx3);transform:translateY(-3px)}
+        .fcard-icon{
+            width:38px;height:38px;border-radius:8px;
+            display:flex;align-items:center;justify-content:center;margin-bottom:1rem;
+        }
+        .fcard-icon svg{width:18px;height:18px}
+        .fcard-icon.v{background:var(--pr-soft);color:var(--pr)}
+        .fcard-icon.c{background:var(--cy-soft);color:var(--cy)}
+        .fcard-icon.g{background:var(--gn-soft);color:var(--gn)}
+        .fcard-icon.p{background:var(--pk-soft);color:var(--pk)}
+        .fcard-icon.a{background:var(--am-soft);color:var(--am)}
+        .fcard h3{font-size:0.95rem;font-weight:600;margin-bottom:0.4rem}
+        .fcard p{font-size:0.8125rem;color:var(--tx2);line-height:1.55}
+
+        /* Metrics */
+        .metrics{
+            max-width:1200px;margin:0 auto;padding:3rem 2rem;
+            display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+        }
+        .metric{
+            text-align:center;padding:2rem 1rem;
+            background:var(--s1);border:1px solid var(--br);border-radius:10px;
+            position:relative;overflow:hidden;box-shadow:var(--shadow);
+        }
+        .metric::before{
+            content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+            width:40px;height:2px;border-radius:0 0 2px 2px;
+        }
+        .metric:nth-child(1)::before{background:var(--pr)}
+        .metric:nth-child(2)::before{background:var(--cy)}
+        .metric:nth-child(3)::before{background:var(--gn)}
+        .metric:nth-child(4)::before{background:var(--pk)}
+        .metric .v{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;line-height:1}
+        .metric:nth-child(1) .v{color:var(--pr)}
+        .metric:nth-child(2) .v{color:var(--cy)}
+        .metric:nth-child(3) .v{color:var(--gn)}
+        .metric:nth-child(4) .v{color:var(--pk)}
+        .metric .l{margin-top:0.5rem;font-size:0.8rem;color:var(--tx3)}
+
+        /* Footer */
+        footer{
+            max-width:1200px;margin:0 auto;padding:2rem;
+            border-top:1px solid var(--br);display:flex;justify-content:space-between;
+        }
+        footer p{font-size:0.8rem;color:var(--tx3)}
+
+        @media(max-width:860px){
+            .hero{grid-template-columns:1fr;gap:2rem;padding:7rem 1.5rem 3rem}
+            .metrics{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:540px){
+            .hero{padding:6rem 1.25rem 2rem}
+            .dp-row{flex-direction:column}
+            .metrics{grid-template-columns:1fr 1fr}
+            footer{flex-direction:column;gap:0.5rem;text-align:center}
+        }
+    </style>
+    <script>
+        // Theme for landing page
+        (function(){
+            var s=localStorage.getItem('theme');
+            if(s==='dark')document.documentElement.setAttribute('data-theme','dark');
+            else if(!s&&window.matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.setAttribute('data-theme','dark');
+        })();
+        function toggleTheme(){
+            var d=document.documentElement.getAttribute('data-theme')==='dark';
+            if(d)document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','dark');
+            localStorage.setItem('theme',d?'light':'dark');
+            updateIcons();
+        }
+        function updateIcons(){
+            var dk=document.documentElement.getAttribute('data-theme')==='dark';
+            document.querySelectorAll('.theme-toggle').forEach(function(b){
+                b.innerHTML=dk
+                    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+                    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+            });
+        }
+        document.addEventListener('DOMContentLoaded',updateIcons);
+    </script>
+</head>
+<body>
+
+<nav class="topnav">
+    <div class="topnav-inner">
+        <div class="mark">Polikl<i>inika</i></div>
+        <div class="nav-right">
+            <button class="theme-toggle" title="Toggle theme" onclick="toggleTheme()"></button>
+            <a href="login.html" class="cta">Sign in</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-left">
+        <h1>Your clinic,<br><em>one system</em></h1>
+        <p class="sub">Appointments, records, staff, billing — all wired together. Less clicking, more caring.</p>
+        <div class="actions">
+            <a href="login.html"><button class="btn-l fill">Open dashboard</button></a>
+            <a href="#features"><button class="btn-l outline">See features</button></a>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="dash-preview">
+            <div class="dp-row">
+                <div class="dp-stat"><div class="num">1,247</div><div class="lbl">Patients</div></div>
+                <div class="dp-stat"><div class="num">86</div><div class="lbl">Doctors</div></div>
+                <div class="dp-stat"><div class="num">342</div><div class="lbl">This week</div></div>
+            </div>
+            <div class="dp-bar-row">
+                <div class="dp-bar"></div><div class="dp-bar"></div><div class="dp-bar"></div>
+                <div class="dp-bar"></div><div class="dp-bar"></div><div class="dp-bar"></div>
+                <div class="dp-bar"></div>
+            </div>
+            <div class="dp-line"><span class="dp-dot"></span>Anna K. — Dr. Stefanov<span class="dp-tag ok">confirmed</span></div>
+            <div class="dp-line"><span class="dp-dot"></span>Petar M. — Dr. Nikolova<span class="dp-tag pn">pending</span></div>
+            <div class="dp-line"><span class="dp-dot"></span>Ivo D. — Dr. Petrov<span class="dp-tag cn">cancelled</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="strip">
+    <div class="strip-inner">
+        <div class="strip-head">
+            <h2>What's inside</h2>
+            <p>Scroll &rarr;</p>
+        </div>
+        <div class="strip-scroll">
+            <div class="fcard">
+                <div class="fcard-icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <h3>Appointments</h3>
+                <p>Real-time scheduling with conflict detection and patient self-booking.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                <h3>Medical Records</h3>
+                <p>Full patient history — visits, diagnoses, files — searchable in seconds.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                <h3>Staff Management</h3>
+                <p>Doctors, nurses, admins — roles, specializations, and availability.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <h3>Billing</h3>
+                <p>Invoices, payments, balances — clean financial controls without spreadsheets.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                <h3>Prescriptions</h3>
+                <p>Digital scripts linked to records with medication history and refill tracking.</p>
+            </div>
+            <div class="fcard">
+                <div class="fcard-icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+                <h3>Analytics</h3>
+                <p>Operational trends, patient flow, revenue summaries — data you can act on.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="metrics">
+    <div class="metric"><div class="v">10k+</div><div class="l">Patients managed</div></div>
+    <div class="metric"><div class="v">500+</div><div class="l">Providers</div></div>
+    <div class="metric"><div class="v">99.9%</div><div class="l">Uptime</div></div>
+    <div class="metric"><div class="v">24/7</div><div class="l">Availability</div></div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Poliklinika</p>
+    <p>Java 21</p>
+</footer>
+
+</body>
+</html>

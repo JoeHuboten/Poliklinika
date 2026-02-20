@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration — Poliklinika</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-body">
+
+    <!-- Left branding panel -->
+    <aside class="login-aside">
+        <div class="login-theme-toggle">
+            <button class="theme-toggle" title="Toggle theme" onclick="toggleTheme()"></button>
+        </div>
+        <div class="mark">Polikl<i>inika</i></div>
+        <p>Your health, connected. Register to book appointments, access records, and manage your care.</p>
+        <ul class="feat-list">
+            <li><span class="dot"></span>Book appointments online 24/7</li>
+            <li><span class="dot"></span>View doctor availability</li>
+            <li><span class="dot"></span>Access your medical history</li>
+            <li><span class="dot"></span>Receive reminders &amp; notifications</li>
+        </ul>
+    </aside>
+
+    <!-- Right form panel -->
+    <div class="login-main">
+        <div class="register-card">
+            <h1>Create Your Account</h1>
+            <p class="sub">Register as a patient — instant access, no approval needed</p>
+
+            <form id="patientRegForm" autocomplete="off">
+                <div class="form-section-title">Personal Information</div>
+
+                <div class="form-group">
+                    <label class="form-label" for="fullName">Full Name *</label>
+                    <input class="form-input" type="text" id="fullName" placeholder="Jane Doe" required>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address *</label>
+                        <input class="form-input" type="email" id="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number *</label>
+                        <input class="form-input" type="tel" id="phone" placeholder="+1 234 567 890" required>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="dob">Date of Birth *</label>
+                        <input class="form-input" type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="gender">Gender</label>
+                        <select class="form-input" id="gender">
+                            <option value="">Prefer not to say</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="address">Address (optional)</label>
+                    <input class="form-input" type="text" id="address" placeholder="123 Main St, City, State">
+                </div>
+
+                <hr class="form-divider">
+                <div class="form-section-title">Security</div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password *</label>
+                        <input class="form-input" type="password" id="password" placeholder="Min 8 characters" required minlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password *</label>
+                        <input class="form-input" type="password" id="confirmPassword" placeholder="Re-enter password" required>
+                    </div>
+                </div>
+
+                <div class="password-strength" id="passwordStrength">
+                    <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                    <span class="strength-text" id="strengthText"></span>
+                </div>
+
+                <hr class="form-divider">
+                <div class="form-section-title">Emergency Contact (optional)</div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="emergencyName">Contact Name</label>
+                        <input class="form-input" type="text" id="emergencyName" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="emergencyPhone">Contact Phone</label>
+                        <input class="form-input" type="tel" id="emergencyPhone" placeholder="+1 234 567 890">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="bloodGroup">Blood Group</label>
+                    <select class="form-input" id="bloodGroup">
+                        <option value="">Unknown</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-group" style="margin-bottom:0.75rem">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="termsAccept" required>
+                        <span>I agree to the <a href="#" style="color:var(--pr)">Terms of Service</a> and <a href="#" style="color:var(--pr)">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="emailNotify" checked>
+                        <span>Send me appointment reminders via email</span>
+                    </label>
+                </div>
+
+                <div id="errorMessage" class="form-error"></div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    Create Account
+                </button>
+            </form>
+
+            <p class="form-footer">
+                Already have an account? <a href="login.html">Sign in</a>
+                <br>
+                <span style="color:var(--tx3)">Are you a doctor?</span> <a href="register-doctor.html">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content" style="text-align:center;max-width:420px">
+            <div class="success-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gn)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2 style="margin:1rem 0 0.5rem">Welcome to Poliklinika!</h2>
+            <p style="color:var(--tx2);font-size:0.9rem;margin-bottom:0.5rem">Your account has been created. Check your email for verification.</p>
+            <div class="info-box success">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Your account is <strong>active immediately</strong>. You can start booking appointments right away!</span>
+            </div>
+            <button class="btn btn-primary btn-block" style="margin-top:1.5rem" onclick="window.location.href='login.html'">Go to Sign In</button>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script>
+        // Theme
+        (function(){
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+            else if (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme','dark');
+            updateIcons();
+        })();
+        function toggleTheme(){
+            const d = document.documentElement.getAttribute('data-theme') === 'dark';
+            if(d) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme','dark');
+            localStorage.setItem('theme', d ? 'light' : 'dark');
+            updateIcons();
+        }
+        function updateIcons(){
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            document.querySelectorAll('.theme-toggle').forEach(b=>{
+                b.innerHTML = dark
+                    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+                    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+            });
+        }
+
+        // Password strength
+        document.getElementById('password').addEventListener('input', function() {
+            const val = this.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (val.length >= 12) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+
+            const fill = document.getElementById('strengthFill');
+            const text = document.getElementById('strengthText');
+            const pct = (score / 5) * 100;
+            fill.style.width = pct + '%';
+
+            if (score <= 1) { fill.style.background = 'var(--pk)'; text.textContent = 'Weak'; text.style.color = 'var(--pk)'; }
+            else if (score <= 3) { fill.style.background = 'var(--am)'; text.textContent = 'Medium'; text.style.color = 'var(--am)'; }
+            else { fill.style.background = 'var(--gn)'; text.textContent = 'Strong'; text.style.color = 'var(--gn)'; }
+        });
+
+        // Clear errors
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', () => el.classList.remove('input-error'));
+        });
+
+        function showError(msg) {
+            const el = document.getElementById('errorMessage');
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 4000);
+        }
+
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + ch;
+                hash |= 0;
+            }
+            return 'hashed_' + Math.abs(hash).toString(36);
+        }
+
+        // Submit
+        document.getElementById('patientRegForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const dob = document.getElementById('dob').value;
+            const pw = document.getElementById('password').value;
+            const cpw = document.getElementById('confirmPassword').value;
+
+            if (!fullName || !email || !phone || !dob || !pw) {
+                showError('Please fill in all required fields');
+                return;
+            }
+            if (pw !== cpw) {
+                showError('Passwords do not match');
+                return;
+            }
+            if (pw.length < 8) {
+                showError('Password must be at least 8 characters');
+                return;
+            }
+
+            const names = fullName.split(' ');
+            const patientData = {
+                firstName: names[0] || '',
+                lastName: names.slice(1).join(' ') || '',
+                dateOfBirth: dob,
+                gender: document.getElementById('gender').value || 'N/A',
+                phoneNumber: phone,
+                email: email,
+                address: document.getElementById('address').value.trim(),
+                bloodGroup: document.getElementById('bloodGroup').value || '',
+                emergencyContact: document.getElementById('emergencyPhone').value.trim()
+            };
+
+            // Save to MySQL via API
+            try {
+                const result = await createPatient(patientData);
+                if (result.success === false) {
+                    showError(result.error || 'Registration failed');
+                    return;
+                }
+                // Show success
+                document.getElementById('successModal').classList.add('active');
+            } catch (error) {
+                showError(error.message || 'Registration failed. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

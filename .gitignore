@@ -50,3 +50,7 @@ lib/*.jar
 
 # Keep lib directory but not the JARs
 lib/.gitkeep
+
+# Frontend build tools (downloaded automatically by maven)
+frontend/node/
+frontend/node_modules/
